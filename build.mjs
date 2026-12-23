@@ -7,6 +7,7 @@ const out = drafts ? 'dist-preview' : 'dist';
 const read = (f) => readFileSync(new URL(f, import.meta.url), 'utf8');
 const css = read('src/styles.css').replace(/\n/g, '');
 const scene = read('src/scene.svg').trim();
+const dog = read('src/dog.svg').trim();
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // ---------- facts ----------
@@ -239,7 +240,7 @@ ${sticky ? `<div class="sticky"><a class="btn" href="${sticky}">Request a walk</
   writeFileSync(out + file, html);
   if (index) pages.push(canonical);
 }
-const hero = (h1, lead, extra = '', form = '') => `<div class="hero"><div class="wrap${form ? ' with-form' : ''}"><div><h1>${h1}</h1><p class="lead">${lead}</p>${extra}</div>${form}</div>${scene}</div>`;
+const hero = (h1, lead, extra = '', form = '') => `<div class="hero"><div class="wrap${form ? ' with-form' : ''}"><div><h1>${h1}</h1><p class="lead">${lead}</p>${extra}</div>${form ? dog + form : ''}</div>${scene}${form ? '' : `<div class="wrap perch">${dog}</div>`}</div>`;
 const article = (prose, aside) => `<div class="sec"><div class="wrap split"><div class="prose">${prose}</div><div>${aside}</div></div></div>`;
 
 // ---------- pages ----------
