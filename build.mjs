@@ -6,8 +6,9 @@ const drafts = process.argv.includes('--drafts');
 const out = drafts ? 'dist-preview' : 'dist';
 const read = (f) => readFileSync(new URL(f, import.meta.url), 'utf8');
 const css = read('src/styles.css').replace(/\n/g, '');
-const scene = read('src/scene.svg').trim();
-const dog = read('src/dog.svg').trim();
+const srcset = (type) => [480, 800, 1200].map((w) => `/dog-${w}.${type} ${w}w`).join(', ');
+const sizes = '(min-width:56rem) 540px, calc(100vw - 2.3rem)';
+const photo = `<picture class="photo"><source type="image/avif" srcset="${srcset('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${srcset('webp')}" sizes="${sizes}"><img src="/dog-800.jpg" width="800" height="533" fetchpriority="high" alt="A smiling tan and white dog on a red leash, standing on a shady sidewalk with palm trees behind"></picture>`;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // ---------- facts ----------
@@ -208,7 +209,7 @@ ${index ? `<link rel="canonical" href="${canonical}">` : '<meta name="robots" co
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${site.url}/og.png">
+<meta property="og:image" content="${site.url}/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#c5e3f7">
 <link rel="icon" href="/logo.png" type="image/png">
@@ -229,6 +230,7 @@ ${body}
 </main>
 <footer><div class="wrap">
 <p><strong>${site.name} doesn’t provide pet care.</strong> We don’t walk dogs, sit pets or employ the people who do. We send your request to ${partner}, and any care is arranged between you and them.</p>
+<p>The dog photo on this site is an AI-generated image. It doesn’t show a client’s dog.</p>
 <nav aria-label="Footer">${anchors([...links, ...areas.map(([s, a]) => [`/${s}/`, a.name]), ['/privacy/', 'Privacy policy']])}</nav>
 </div></footer>
 ${sticky ? `<div class="sticky"><a class="btn" href="${sticky}">Request a walk</a>${callLink('Call')}</div>` : ''}
@@ -240,7 +242,7 @@ ${sticky ? `<div class="sticky"><a class="btn" href="${sticky}">Request a walk</
   writeFileSync(out + file, html);
   if (index) pages.push(canonical);
 }
-const hero = (h1, lead, extra = '', form = '') => `<div class="hero"><div class="wrap${form ? ' with-form' : ''}"><div><h1>${h1}</h1><p class="lead">${lead}</p>${extra}</div>${form ? dog + form : ''}</div>${scene}${form ? '' : `<div class="wrap perch">${dog}</div>`}</div>`;
+const hero = (h1, lead, extra = '', { form = '', picture = false } = {}) => `<div class="hero"><div class="wrap${form ? ' with-form' : picture ? ' with-photo' : ''}"><div class="intro"><h1>${h1}</h1><p class="lead">${lead}</p>${extra}</div>${form || picture ? photo : ''}${form}</div></div>`;
 const article = (prose, aside) => `<div class="sec"><div class="wrap split"><div class="prose">${prose}</div><div>${aside}</div></div></div>`;
 
 // ---------- pages ----------
@@ -256,7 +258,7 @@ page({
   head: ld({ '@type': 'WebSite', name: site.name, url: `${site.url}/`, publisher: org })
     + ld({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }),
   body: `${hero('Dog walking in Sarasota, for days you can’t be there', 'Send one short request for a walk, a drop-in visit or an overnight stay. We’ll pass it to a local pet care provider.', callLink(`Call ${esc(site.phone)}`),
-    requestForm({ page: '/', short: true, heading: 'Request a walk' }))}
+    { form: requestForm({ page: '/', short: true, heading: 'Request a walk' }) })}
 <section class="sec"><div class="wrap"><h2>What you can request</h2><div class="services">
 ${Object.entries(services).map(([slug, s]) => `<div class="service"><h3><a href="/${slug}/">${s.name}</a></h3><p>${s.blurb}</p><p class="price">${priceOf(slug)}</p></div>`).join('\n')}
 </div></div></section>
@@ -272,7 +274,7 @@ for (const [slug, s] of Object.entries(services)) {
   page({
     path, title: s.title, description: s.description,
     head: serviceLd(`${s.name} in Sarasota`, path, s.description, 'Sarasota, Florida'),
-    body: hero(s.h1, s.lead, `<p class="price">Price: ${priceOf(slug)}</p>`)
+    body: hero(s.h1, s.lead, `<p class="price">Price: ${priceOf(slug)}</p>`, { picture: true })
       + article(s.body, requestForm({ page: path, service: s.name, heading: `Request ${s.name.toLowerCase()}` })),
   });
 }
@@ -291,7 +293,7 @@ page({
   path: '/about/', sticky: '/#request',
   title: 'How It Works | Sarasota Dog Walking',
   description: 'Sarasota Dog Walking takes your pet care request and sends it to a local provider. See what we do, what we don’t do, and what happens next.',
-  body: `${hero('How Sarasota Dog Walking works', 'We’re a request service, not a dog walking company. Here’s what that means for you.')}
+  body: `${hero('How Sarasota Dog Walking works', 'We’re a request service, not a dog walking company. Here’s what that means for you.', '', { picture: true })}
 <section class="sec"><div class="wrap">${howItWorks}</div></section>
 <section class="sec tint"><div class="wrap prose">
 <h2>What we do</h2>
