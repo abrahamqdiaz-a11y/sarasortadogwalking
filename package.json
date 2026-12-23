@@ -1,0 +1,9 @@
+{
+  "name": "sarasotadogwalking",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs && node check.mjs dist",
+    "preview": "node build.mjs --drafts && node check.mjs dist-preview"
+  }
+}
