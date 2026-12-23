@@ -223,7 +223,8 @@ ${head}
 <header><div class="wrap">
 <a class="brand" href="/"><img src="/logo.png" width="54" height="52" alt=""><span>Sarasota<br>Dog Walking</span></a>
 ${callLink(`Call ${esc(site.phone)}`, 'phone')}
-<nav aria-label="Main">${anchors(links)}</nav>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main">${anchors(links)}</nav>
 </div></header>
 <main id="main">
 ${body}

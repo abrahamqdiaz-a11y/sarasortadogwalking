@@ -1,3 +1,14 @@
+// Open and close the menu on small screens.
+const menu = document.querySelector('.menu');
+const setMenu = (open) => menu.setAttribute('aria-expanded', String(open));
+menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    menu.focus();
+  }
+});
+
 // Dates can't be in the past.
 const now = new Date();
 const today = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);

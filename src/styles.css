@@ -22,6 +22,20 @@ nav a:hover,nav a[aria-current]{text-decoration:underline;text-decoration-color:
 .btn,button{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:.6rem 1.5rem;border:0;border-radius:14px;background:var(--mango);color:var(--ink);font:750 1.2rem/1.2 var(--head);text-decoration:none;cursor:pointer}
 .btn:hover,button:hover{background:#ffa90a}
 button:disabled{opacity:.7}
+.menu{display:none}
+@media(max-width:61.99rem){
+header .wrap{padding-bottom:.5rem}
+header .phone{display:none}
+header nav{flex-direction:column;width:100%;padding-top:.4rem}
+header nav a{min-height:52px;border-top:1px solid var(--line);font-size:1.1rem}
+}
+@media(max-width:61.99rem) and (scripting:enabled){
+.menu{display:inline-flex;gap:.6rem;min-height:48px;padding:.4rem 1rem;border-radius:12px;background:var(--pale);box-shadow:inset 0 0 0 1.5px var(--line);font-size:1.1rem}
+.menu:hover{background:var(--sky)}
+.menu::before{content:"";width:18px;height:12px;border:solid var(--ink);border-width:2px 0;background:linear-gradient(var(--ink),var(--ink)) center/100% 2px no-repeat}
+.menu[aria-expanded=true]::before{border:0;height:18px;background:linear-gradient(45deg,transparent 46%,var(--ink) 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,var(--ink) 46% 54%,transparent 54%)}
+.menu[aria-expanded=false]+nav{display:none}
+}
 .btn.call{background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
 .hero{background:linear-gradient(#c5e3f7,var(--sky) 60%,#eaf6fd);overflow:hidden}
 .hero .wrap{padding-top:1.75rem;padding-bottom:2rem;display:grid;gap:1.1rem}
@@ -82,3 +96,4 @@ footer a{color:#fff;display:inline-flex;align-items:center;min-height:44px;margi
 .split{grid-template-columns:1.1fr 1fr;gap:4rem;align-items:start}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticky{transition:none}}
+@media(max-width:22rem){.brand{font-size:1.1rem;gap:.35rem}.brand img{width:44px;height:42px}.menu{padding:.4rem .75rem}}
